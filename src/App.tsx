@@ -4,55 +4,9 @@
  */
 
 import { motion } from "motion/react";
-import { Facebook, Send, Mail, Heart, Waves, Loader2 } from "lucide-react";
-import { useState, useEffect } from "react";
-import { GoogleGenAI } from "@google/genai";
-
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+import { Facebook, Send, Mail, Heart, Waves } from "lucide-react";
 
 export default function App() {
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-
-  useEffect(() => {
-    const generateLogo = async () => {
-      setIsGenerating(true);
-      try {
-        const response = await ai.models.generateContent({
-          model: "gemini-2.5-flash-image",
-          contents: [
-            {
-              text: "A professional, high-quality logo for 'Dolphin Care SERVICES'. The logo features a sleek blue dolphin jumping in a way that its body forms the left half of a heart shape. The right half of the heart is formed by a graceful, flowing teal-green wave. The text 'Dolphin Care' is written in a sophisticated serif font below the icon, with 'SERVICES' in a clean sans-serif font spaced out underneath. White background, clean lines, professional healthcare aesthetic.",
-            },
-          ],
-          config: {
-            imageConfig: {
-              aspectRatio: "1:1",
-            },
-          },
-        });
-
-        const part = response.candidates?.[0]?.content?.parts.find((p) => p.inlineData);
-        if (part?.inlineData) {
-          const url = `data:image/png;base64,${part.inlineData.data}`;
-          setLogoUrl(url);
-          
-          // Update favicon
-          const link = (document.querySelector("link[rel*='icon']") as HTMLLinkElement) || document.createElement('link');
-          link.type = 'image/x-icon';
-          link.rel = 'shortcut icon';
-          link.href = url;
-          document.getElementsByTagName('head')[0].appendChild(link);
-        }
-      } catch (error) {
-        console.error("Error generating logo:", error);
-      } finally {
-        setIsGenerating(false);
-      }
-    };
-
-    generateLogo();
-  }, []);
   const links = [
     {
       name: "Facebook Page",
@@ -113,24 +67,13 @@ export default function App() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-8 relative"
         >
-          <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-xl shadow-aqua-blue/10 overflow-hidden border-4 border-aqua-blue/10">
-            {logoUrl ? (
-              <img 
-                src={logoUrl} 
-                alt="Dolphin Care Services Logo" 
-                className="w-full h-full object-contain"
-                referrerPolicy="no-referrer"
-              />
-            ) : isGenerating ? (
-              <Loader2 className="w-10 h-10 text-aqua-blue animate-spin" />
-            ) : (
-              <Waves className="w-12 h-12 text-aqua-blue" />
-            )}
+          <div className="w-24 h-24 bg-gradient-to-br from-ocean-blue to-aqua-blue rounded-full flex items-center justify-center shadow-xl shadow-aqua-blue/20">
+            <Waves className="w-12 h-12 text-white" />
           </div>
           <motion.div
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 3, repeat: Infinity }}
-            className="absolute -bottom-1 -right-1 bg-teal-green p-2 rounded-full shadow-lg z-20"
+            className="absolute -bottom-2 -right-2 bg-teal-green p-2 rounded-full shadow-lg"
           >
             <Heart className="w-4 h-4 text-white fill-white" />
           </motion.div>
