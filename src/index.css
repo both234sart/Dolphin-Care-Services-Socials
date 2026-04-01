@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-blue: #0B3C5D;
+  --color-aqua-blue: #1CA7EC;
+  --color-teal-green: #2BB673;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ocean-blue antialiased;
+  }
+}
